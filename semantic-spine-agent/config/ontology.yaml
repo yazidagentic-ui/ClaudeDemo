@@ -1,0 +1,13 @@
+# Layer 1: what things are. Every node and edge is validated against this file.
+entities:
+  Customer: {required: [name], system_of_record: crm}
+  Product:  {required: [name], system_of_record: pim}
+  Branch:   {required: [name], system_of_record: erp}
+  Contract: {required: [name], system_of_record: erp}
+  Category: {required: [name], system_of_record: pim}
+
+relationships:
+  SERVED_BY:      {from: Customer, to: Branch}
+  BUYS_UNDER:     {from: Customer, to: Contract}
+  SUBSTITUTED_BY: {from: Product, to: Product}
+  IN_CATEGORY:    {from: Product, to: Category}

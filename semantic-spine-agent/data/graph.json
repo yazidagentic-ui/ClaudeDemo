@@ -1,0 +1,26 @@
+{
+  "nodes": [
+    {"id": "CUST-1", "type": "Customer", "props": {"name": "Northwind Electric"}, "aliases": ["northwind"]},
+    {"id": "CUST-2", "type": "Customer", "props": {"name": "Harbour Contractors"}, "aliases": ["harbour"]},
+    {"id": "BR-10", "type": "Branch", "props": {"name": "Central branch"}},
+    {"id": "BR-20", "type": "Branch", "props": {"name": "Coastal branch"}},
+    {"id": "CON-1", "type": "Contract", "props": {"name": "Framework agreement A"}},
+    {"id": "CAT-1", "type": "Category", "props": {"name": "Circuit breakers"}},
+    {"id": "MCB-16A", "type": "Product", "props": {"name": "Breaker 16A curve C, brand A", "poles": 1, "rating_a": 16}, "aliases": ["16a breaker"]},
+    {"id": "MCB-16B", "type": "Product", "props": {"name": "Breaker 16A curve C, brand B", "poles": 1, "rating_a": 16}},
+    {"id": "MCB-16C", "type": "Product", "props": {"name": "Breaker 16A curve C, brand C", "poles": 1, "rating_a": 16}},
+    {"id": "MCB-16D", "type": "Product", "props": {"name": "Breaker 16A curve D, brand D", "poles": 1, "rating_a": 16}},
+    {"id": "MCB-16OLD", "type": "Product", "props": {"name": "Breaker 16A, discontinued", "poles": 1, "rating_a": 16}},
+    {"id": "RCD-40", "type": "Product", "props": {"name": "RCD 40A 30mA", "poles": 2, "rating_a": 40}, "aliases": ["40a rcd"]}
+  ],
+  "edges": [
+    {"from": "CUST-1", "type": "SERVED_BY", "to": "BR-10", "source": "erp"},
+    {"from": "CUST-2", "type": "SERVED_BY", "to": "BR-20", "source": "erp"},
+    {"from": "CUST-1", "type": "BUYS_UNDER", "to": "CON-1", "source": "erp"},
+    {"from": "MCB-16A", "type": "IN_CATEGORY", "to": "CAT-1", "source": "pim"},
+    {"from": "MCB-16A", "type": "SUBSTITUTED_BY", "to": "MCB-16B", "source": "pim", "valid_from": "2025-01-01"},
+    {"from": "MCB-16A", "type": "SUBSTITUTED_BY", "to": "MCB-16C", "source": "pim", "valid_from": "2025-01-01"},
+    {"from": "MCB-16A", "type": "SUBSTITUTED_BY", "to": "MCB-16D", "source": "pim", "valid_from": "2025-01-01"},
+    {"from": "MCB-16A", "type": "SUBSTITUTED_BY", "to": "MCB-16OLD", "source": "pim", "valid_from": "2020-01-01", "valid_to": "2024-12-31"}
+  ]
+}

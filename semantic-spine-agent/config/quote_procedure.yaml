@@ -1,0 +1,30 @@
+# Layer 4: what to do next. `next` maps each action outcome to a state.
+# The loader rejects unknown actions, missing outcomes and unreachable states.
+name: quote_with_substitution
+version: 1
+
+context:                 # what the context graph may contain (layer 3)
+  max_hops: 2
+  relationships: [SERVED_BY, BUYS_UNDER, SUBSTITUTED_BY]
+
+policy:                  # enforced in code, never by the model
+  min_margin: "0.12"
+  max_price_uplift: "0.10"
+  max_live_age_seconds: 300
+
+initial: check_stock
+states:
+  check_stock:
+    action: check_stock
+    next: {in_stock: check_policy, short: find_substitutes}
+  find_substitutes:
+    action: find_substitutes
+    next: {found: choose_substitute, none: escalated}
+  choose_substitute:     # the only step where the agent decides
+    action: choose_substitute
+    next: {chosen: check_policy, declined: escalated}
+  check_policy:
+    action: check_policy
+    next: {pass: awaiting_approval, fail: escalated}
+  awaiting_approval: {terminal: true}
+  escalated: {terminal: true}
